@@ -1,0 +1,194 @@
+\documentclass[12pt,a4paper]{article}
+
+% Türkçe destek
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[shorthands=off,turkish]{babel}
+% Sayfa ayarları
+\usepackage[a4paper,margin=2.5cm]{geometry}
+
+% Matematik
+\usepackage{amsmath,amssymb}
+
+
+
+% Kod yazımı
+\usepackage{listings}
+\usepackage{xcolor}
+
+% Linkler
+\usepackage{hyperref}
+% Görseller
+\usepackage{graphicx}
+\usepackage{float}
+% Tablolar
+\usepackage{booktabs}
+\usepackage{array}
+
+% Başlık ayarları
+\usepackage{titlesec}
+
+% Kod formatı
+\definecolor{codegray}{gray}{0.95}
+
+\lstset{
+    backgroundcolor=\color{codegray},
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue},
+    commentstyle=\color{green!60!black},
+    stringstyle=\color{red},
+    breaklines=true,
+    frame=single,
+    numbers=left,
+    numberstyle=\tiny
+}
+
+% Başlık bilgileri
+\title{\textbf{DÖNEM PROJESİ}}
+\author{Muhammed Rojan Dağlar\\20232673\\
+YZM202 - Yazılım Yapılandırma
+}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\section{Proje Açıklaması}
+
+Bu projede Python programlama dili kullanılarak nesne yönelimli programlama prensiplerine uygun bir Kütüphane Yönetim Sistemi geliştirilmiştir. Sistem kullanıcıların kitap ekleme, kitap listeleme, kitap arama, ödünç verme ve iade işlemlerini gerçekleştirmesine olanak sağlamaktadır.
+
+Projenin temel amacı ders kapsamında işlenen modüler programlama, nesne yönelimli tasarım, test geliştirme ve yazılım kalite prensiplerini uygulamaktır.
+
+Sistem dört temel modülden oluşmaktadır. Kitap bilgileri Kitap da tutulurken, kütüphane işlemleri \texttt{Kutuphane} sınıfı tarafından yönetilmektedir. Ödünç alma ve iade işlemleri \texttt{OduncSorgu} sınıfında gerçekleştirilmektedir. Verilerin saklanması ve erişimi ise \texttt{Veritabani} sınıfı tarafından sağlanmaktadır.
+
+Projede ayrıca kalıtım kullanımını göstermek amacıyla Roman sınıfı geliştirilmiştir. Bu sınıf \texttt{Kitap} sınıfından türetilmiştir.
+
+\section{Kullanılan Sınıflar ve Modüller}
+
+\subsection{Kitap Sınıfı}
+
+Bu sınıf sistemdeki kitapları temsil etmektedir.
+
+Tutulan bilgiler:
+
+\begin{itemize}
+\item Kitap adı
+\item Yazar adı
+\item Durum bilgisi (müsait veya ödünçte)
+\end{itemize}
+
+\subsection{Roman Sınıfı}
+
+Roman sınıfı, Kitap sınıfından kalıtım alarak oluşturulmuştur. Bu sayede nesne yönelimli programlamanın kalıtım özelliği projeye dahil edilmiştir.
+
+Ek olarak kitap türü bilgisi tutulmaktadır.
+
+\subsection{Kutuphane Sınıfı}
+
+Kütüphane içerisindeki işlemleri yönetmektedir.
+
+Temel görevleri:
+
+\begin{itemize}
+\item Kitap ekleme
+\item Kitapları listeleme
+\item Aynı kitabın tekrar eklenmesini engelleme
+\end{itemize}
+
+\subsection{OduncSorgu Sınıfı}
+
+Ödünç verme ve iade süreçlerini yönetmektedir.
+
+Temel görevleri:
+
+\begin{itemize}
+\item Kitap ödünç verme
+\item Kitap iade alma
+\item Geçersiz ödünç işlemlerini engelleme
+\end{itemize}
+
+\subsection{Veritabani Sınıfı}
+
+Sistemdeki kitapların saklanmasını sağlamaktadır.
+
+Temel görevleri:
+
+\begin{itemize}
+\item Kitap ekleme
+\item Kitap arama
+\item Kitapları listeleme
+\end{itemize}
+
+\section{Test Stratejisi}
+
+Projede pytest kullanılarak birim, entegrasyon ve sistem testleri geliştirilmiştir.
+
+\subsection{Birim Testleri}
+
+Birim testlerinde her modül bağımsız olarak test edilmiştir. Mock nesneleri kullanılarak dış bağımlılıklar izole edilmiştir.
+
+Gerçekleştirilen birim testleri:
+
+\begin{itemize}
+\item Kitap ekleme testi
+\item Ödünç alma testi
+\item Aynı kitabın tekrar eklenememesi testi
+\item Bulunamayan kitabın ödünç alınamaması testi
+\item Roman sınıfı kalıtım testi
+\end{itemize}
+
+\subsection{Entegrasyon Testleri}
+
+Birden fazla modülün birlikte çalışması doğrulanmıştır.
+
+Gerçekleştirilen entegrasyon testleri:
+
+\begin{itemize}
+\item OduncSorgu + Veritabani
+\item Kutuphane + Veritabani
+\item Veritabani arama işlemleri
+\item Kitap + Kutuphane + Veritabani
+\item Tüm sistem entegrasyonu
+\end{itemize}
+
+\subsection{Sistem Testleri}
+
+Sistemin uçtan uca çalışması senaryolar ile doğrulanmıştır.
+
+Senaryo 1:
+
+\begin{enumerate}
+\item Kitap eklenir.
+\item Kitap ödünç verilir.
+\item Kitabın durumu kontrol edilir.
+\end{enumerate}
+
+Senaryo 2:
+
+\begin{enumerate}
+\item Kitap eklenir.
+\item Kitap ödünç verilir.
+\item Kitap iade edilir.
+\item Durumun tekrar müsait olduğu doğrulanır.
+\end{enumerate}
+
+\section{Refactoring Açıklamaları}
+
+Proje geliştirilirken kod kalitesini artırmak amacıyla çeşitli refactoring uygulamaları yapılmıştır.
+
+\begin{itemize}
+\item Sınıflar ayrı dosyalara bölünerek modüler yapı oluşturulmuştur.
+\item Her sınıfın tek bir sorumluluğa sahip olması sağlanmıştır.
+\item Tekrar eden kodlardan kaçınılmıştır.
+\item Anlamlı sınıf ve metot isimleri kullanılmıştır.
+\item Hatalı işlemler için istisna mekanizması kullanılmıştır.
+\item Kalıtım yapısı eklenerek OOP prensipleri güçlendirilmiştir.
+\item Test edilebilirlik artırılmış ve bağımlılıklar azaltılmıştır.
+\end{itemize}
+
+\section{Sonuç}
+
+Bu projede nesne yönelimli programlama, modüler tasarım, savunmacı programlama ve yazılım testleri birlikte uygulanmıştır. Geliştirilen Kütüphane Yönetim Sistemi sayesinde ders kapsamında öğrenilen teorik bilgiler uygulamalı olarak gerçekleştirilmiştir. Birim testleri, entegrasyon testleri ve sistem testleri ile sistemin doğru çalıştığı doğrulanmıştır.
+
+\end{document}
