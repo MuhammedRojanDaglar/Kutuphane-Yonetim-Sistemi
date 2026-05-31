@@ -2,7 +2,7 @@ from kitap import Kitap, Roman
 from kutuphane import Kutuphane
 from odunc import OduncSorgu
 from veritabani import Veritabani
-
+print("Kütüphane sistemi başlatıldı.")
 db = Veritabani()
 
 kutuphane = Kutuphane(db)
