@@ -2,30 +2,35 @@ from models.kitap import Kitap, Roman
 from services.kutuphane import Kutuphane
 from services.odunc import OduncSorgu
 from services.veritabani import Veritabani
-print("Kütüphane sistemi başlatıldı.")
-db = Veritabani()
 
-kutuphane = Kutuphane(db)
 
-odunc = OduncSorgu(db)
+try:
 
-kitap1 = Kitap("Suç ve Ceza", "Dostoyevski")
-roman1 = Roman("Kürk Mantolu Madonna",
-               "Sabahattin Ali",
-               "Roman")
+    print("Kütüphane sistemi başlatıldı.")
 
-kutuphane.kitap_ekle(kitap1)
-kutuphane.kitap_ekle(roman1)
+    db = Veritabani()
+    kutuphane = Kutuphane(db)
+    odunc = OduncSorgu(db)
 
-print("Kütüphanedeki kitaplar:")
+    kitap1 = Kitap("Suç ve Ceza", "Dostoyevski")
+    roman1 = Roman("Kürk Mantolu Madonna", "Sabahattin Ali", "Roman")
 
-for kitap in kutuphane.tum_kitaplar():
-    print(f"{kitap.ad} - {kitap.yazar}")
+    kutuphane.kitap_ekle(kitap1)
+    kutuphane.kitap_ekle(roman1)
 
-odunc.odunc_al("Suç ve Ceza")
+    print("Kütüphanedeki kitaplar:")
 
-print("\nSuç ve Ceza ödünç alındı.")
+    for kitap in kutuphane.tum_kitaplar():
+        print(f"{kitap.ad} - {kitap.yazar}")
 
-odunc.iade_et("Suç ve Ceza")
+    odunc.odunc_al("Suç ve Ceza")
+    print("\nSuç ve Ceza ödünç alındı.")
 
-print("Suç ve Ceza iade edildi.")
+    odunc.iade_et("Suç ve Ceza")
+    print("Suç ve Ceza iade edildi.")
+
+except ValueError as hata:
+    print("GirişHatası:" ,hata)
+
+except Exception as hata:
+    print("Beklenmeyen bir hata oluştu:", hata)
