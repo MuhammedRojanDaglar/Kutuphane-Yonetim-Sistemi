@@ -1,8 +1,9 @@
 import pytest
 from unittest.mock import Mock
-from kitap import Kitap
-from kutuphane import Kutuphane
-from odunc import OduncSorgu
+from models.kitap import Kitap
+from services.kutuphane import Kutuphane
+from services.odunc import OduncSorgu
+from services.veritabani import Veritabani
 "-----------------------------------------------------------------------------"
 # 1) Birim Testi ve Mock kullanım
 def test_kitap_ekleme():
@@ -54,7 +55,7 @@ def test_bulunamayan_kitap_odunc_alinamaz():
 "-----------------------------------------------------------------------------"
 # 2) Entegrasyon testleri
 def test_odunc_veritabani_entegrasyon():
-    from veritabani import Veritabani
+    from services.veritabani import Veritabani
     # Gerçek nesneleri oluşturuyoruz
     db = Veritabani()
     servis = OduncSorgu(db)
@@ -68,7 +69,7 @@ def test_odunc_veritabani_entegrasyon():
     assert db.ara("Suç ve Ceza").durum == "ödünçte"
 
 def test_kutuphane_veritabani_entegrasyon():
-    from veritabani import Veritabani
+    from services.veritabani import Veritabani
     db = Veritabani()
     kutuphane = Kutuphane(db)
     kitap = Kitap("Hayat Bilgisi", "Rojan Dağlar")
@@ -77,7 +78,7 @@ def test_kutuphane_veritabani_entegrasyon():
     assert len(kutuphane.tum_kitaplar()) == 1 
 
 def test_veritabani_ara_entegrasyon():
-    from veritabani import Veritabani
+    from services.veritabani import Veritabani
 
     db = Veritabani()
 
@@ -90,7 +91,7 @@ def test_veritabani_ara_entegrasyon():
     assert sonuc == kitap
 
 def test_kitap_kutuphane_veritabani_entegrasyon():
-    from veritabani import Veritabani
+    from services.veritabani import Veritabani
 
     db = Veritabani()
 
@@ -105,7 +106,7 @@ def test_kitap_kutuphane_veritabani_entegrasyon():
     assert bulunan.ad == "Dönüşüm"
 
 def test_tam_sistem_entegrasyon():
-    from veritabani import Veritabani
+    from services.veritabani import Veritabani
 
     db = Veritabani()
 
@@ -126,7 +127,7 @@ def test_tam_sistem_entegrasyon():
 "-----------------------------------------------------------------------------"
 # 3) Sistem testleri
 def test_kutuphane_odunc_sistemi():
-    from veritabani import Veritabani
+    from services.veritabani import Veritabani
     db = Veritabani()
     kutuphane = Kutuphane(db)
     odunc_servisi = OduncSorgu(db)
@@ -138,7 +139,7 @@ def test_kutuphane_odunc_sistemi():
     assert kitap.durum == "ödünçte"
 
 def test_kutuphane_odunc_iade_sistemi():
-    from veritabani import Veritabani
+    from services.veritabani import Veritabani
     db = Veritabani()
     kutuphane = Kutuphane(db)
     odunc_servisi = OduncSorgu(db)
@@ -152,7 +153,7 @@ def test_kutuphane_odunc_iade_sistemi():
     assert kitap.durum == "müsait"
 
 def test_kutuphane_odunc_alinamayan_kitap():
-    from veritabani import Veritabani
+    from services.veritabani import Veritabani
     db = Veritabani()
     kutuphane = Kutuphane(db)
     odunc_servisi = OduncSorgu(db)
@@ -164,7 +165,7 @@ def test_kutuphane_odunc_alinamayan_kitap():
     assert kitap.durum == "ödünçte"
 
 def test_kutuphane_liste_sistemi():
-    from veritabani import Veritabani
+    from services.veritabani import Veritabani
     db = Veritabani()
     kutuphane = Kutuphane(db)
     
@@ -179,7 +180,7 @@ def test_kutuphane_liste_sistemi():
 
 "-----------------------------------------------------------------------------"
 def test_roman_kalitim():
-    from kitap import Roman
+    from models.kitap import Roman
 
     roman = Roman("Kürk Mantolu Madonna",
                   "Sabahattin Ali",

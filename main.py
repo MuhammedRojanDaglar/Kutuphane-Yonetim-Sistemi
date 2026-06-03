@@ -1,7 +1,7 @@
-from kitap import Kitap, Roman
-from kutuphane import Kutuphane
-from odunc import OduncSorgu
-from veritabani import Veritabani
+from models.kitap import Kitap, Roman
+from services.kutuphane import Kutuphane
+from services.odunc import OduncSorgu
+from services.veritabani import Veritabani
 print("Kütüphane sistemi başlatıldı.")
 db = Veritabani()
 
